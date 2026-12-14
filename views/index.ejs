@@ -10,7 +10,12 @@
   <%- include('partials/header') %>
 
   <main class="principal">
-    <%# Aquí irá el contenido de la página principal %>
+    <%# Listado de camisetas: una tarjeta por producto %>
+    <section class="listado">
+      <% productos.forEach(function(producto) { %>
+        <%- include('partials/tarjeta', { producto: producto }) %>
+      <% }); %>
+    </section>
   </main>
 
   <%- include('partials/footer') %>
