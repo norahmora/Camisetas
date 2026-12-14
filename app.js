@@ -27,10 +27,12 @@ app.use(session({
   saveUninitialized: false
 }));
 
-/* Datos comunes a todas las vistas: estilos del menú y ruta actual (para marcar el enlace activo) */
+/* Datos comunes a todas las vistas: estilos del menú, ruta actual (para marcar el enlace activo)
+   y usuario de la sesión (para saber en el header si el admin ha iniciado sesión) */
 app.use(function(req, res, next) {
   res.locals.estilos = productos.getDistinct('estilo');
   res.locals.rutaActual = req.path;
+  res.locals.usuario = req.session.usuario;
   next();
 });
 

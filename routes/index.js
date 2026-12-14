@@ -50,4 +50,11 @@ router.post('/login', auth.comprobarLogin, function(req, res, next) {
   res.redirect('/');
 });
 
+/* POST /logout — borra la sesión del administrador y vuelve a inicio */
+router.post('/logout', function(req, res, next) {
+  req.session.destroy(function() {
+    res.redirect('/');
+  });
+});
+
 module.exports = router;

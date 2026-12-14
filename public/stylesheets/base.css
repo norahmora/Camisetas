@@ -71,3 +71,17 @@ body {
   gap: 0.5rem;
   margin: 1rem 0;
 }
+
+/* Botón del nav (cerrar sesión) con el mismo aspecto que los enlaces */
+.boton-nav {
+  padding: 0;
+  border: none;
+  background-color: var(--color-principal);
+  color: white;
+  font-size: 1rem;
+  font-family: inherit;
+
+  &:hover {
+    color: var(--color-secundario);
+  }
+}

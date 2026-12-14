@@ -1,4 +1,4 @@
-<%# Cabecera común: logo a la izquierda; inicio, estilos, sobre nosotros y login a la derecha %>
+<%# Cabecera común: logo a la izquierda; inicio, estilos, sobre nosotros y login/cerrar sesión a la derecha %>
 <header class="cabecera">
   <nav class="navegacion">
     <%# Parte izquierda: logo %>
@@ -13,7 +13,14 @@
         </a>
       <% }); %>
       <a href="/info" class="<%= rutaActual === '/info' ? 'activo' : '' %>">Sobre nosotros</a>
-      <a href="/login" class="<%= rutaActual === '/login' ? 'activo' : '' %>">Login</a>
+      <%# Si el admin ha iniciado sesión: botón de cerrar sesión; si no: enlace a login %>
+      <% if (usuario) { %>
+        <form action="/logout" method="post">
+          <button type="submit" class="boton-nav">Cerrar sesión</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="<%= rutaActual === '/login' ? 'activo' : '' %>">Login</a>
+      <% } %>
     </div>
   </nav>
 </header>
