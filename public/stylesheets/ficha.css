@@ -22,6 +22,25 @@
   }
 }
 
+/* Fila de miniaturas debajo de la imagen grande */
+.miniaturas {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.miniatura {
+  width: 5rem;
+  padding: 0;
+  border: 1px solid var(--color-secundario);
+  border-radius: 0.5rem;
+  background-color: white;
+
+  &:hover {
+    border-color: var(--color-principal);
+  }
+}
+
 .ficha-datos {
   a {
     color: inherit;

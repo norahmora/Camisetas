@@ -11,9 +11,18 @@
 
   <main class="principal">
     <article class="ficha">
-      <%# Izquierda: imagen grande %>
+      <%# Izquierda: imagen grande (empieza con la primera del JSON) %>
       <figure class="ficha-imagen">
-        <img src="<%= producto.imagenes[0] %>" alt="<%= producto.nombre %>">
+        <img src="<%= producto.imagenes[0] %>" alt="<%= producto.nombre %>" id="imagen-principal">
+
+        <%# Miniaturas: cada una guarda en data-imagen la URL que pondrá en la grande %>
+        <div class="miniaturas">
+          <% producto.imagenes.forEach(function(imagen, indice) { %>
+            <button type="button" class="miniatura" data-imagen="<%= imagen %>">
+              <img src="<%= imagen %>" alt="Vista <%= indice + 1 %> de <%= producto.nombre %>">
+            </button>
+          <% }); %>
+        </div>
       </figure>
 
       <%# Derecha: datos de la camiseta %>
