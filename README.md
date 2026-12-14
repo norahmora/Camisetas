@@ -41,14 +41,10 @@ La aplicación estará disponible en `http://localhost:3000`.
 | GET | `/` | Página principal |
 | GET | `/[x]/:id` | [Detalle de una camiseta] |
 
-## Historias de usuario
-
-- [ ] HU1 - [título]
-- [ ] HU2 - [título]
 
 ## Usuario de administrador
 
-(Solo si hay login) Usuario: `[ ]` · Contraseña: `[ ]`
+(Solo si hay login) Usuario: `Admin` · Contraseña: `1234`
 
 ## Uso de inteligencia artificial
 

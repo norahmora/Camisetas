@@ -178,10 +178,6 @@ La aplicación estará disponible en `http://localhost:3000`.
 | GET | `/` | [Página principal] |
 | GET | `/[x]/:id` | [Detalle de un elemento] |
 
-## Historias de usuario
-
-- [ ] HU1 - [título]
-- [ ] HU2 - [título]
 
 ## Usuario de administrador
 
@@ -195,5 +191,5 @@ Se ha utilizado Claude Code integrada en el IDE como apoyo. Todo el código ha s
 
 ## Autora
 
-[Nombre y apellidos] · [Curso] · [Ciclo] · [Año]
+Norah Mora Maestro · 2ª· DAW· 2026
 ```
