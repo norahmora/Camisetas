@@ -53,8 +53,10 @@ body {
 }
 
 /* Grupo de enlaces de la derecha del header */
+/* flex-wrap: si no caben los enlaces, bajan a la fila de abajo (evita que se desborde) */
 .navegacion-derecha {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 }
