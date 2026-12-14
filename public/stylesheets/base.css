@@ -58,3 +58,16 @@ body {
 .activo {
   border-bottom: 2px solid white;
 }
+
+/* Elementos ocultos (por ejemplo, tarjetas filtradas por color) */
+.oculto {
+  display: none;
+}
+
+/* Filtro por color: separado del título y del listado */
+.filtro {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}

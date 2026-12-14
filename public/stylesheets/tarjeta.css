@@ -16,6 +16,11 @@
   border: 1px solid var(--color-secundario);
   border-radius: 0.5rem;
 
+  /* Tarjeta filtrada: debe ganar al display: flex de arriba */
+  &.oculto {
+    display: none;
+  }
+
   figure {
     margin: 0;
   }

@@ -11,14 +11,17 @@ router.get('/', function(req, res, next) {
   res.render('index', { productos: lista });
 });
 
-/* GET /estilo/:estilo — camisetas de un estilo concreto */
+/* GET /estilo/:estilo — camisetas de un estilo concreto y sus colores (para el filtro) */
 router.get('/estilo/:estilo', function(req, res, next) {
   const estilo = req.params.estilo;
   if (!productos.getDistinct('estilo').has(estilo)) {
     return next(createError(404, 'El estilo "' + estilo + '" no existe'));
   }
   const lista = productos.getByEstilo(estilo);
-  res.render('estilo', { productos: lista, estilo: estilo });
+  const colores = new Set(lista.map(function(producto) {
+    return producto.color;
+  }));
+  res.render('estilo', { productos: lista, estilo: estilo, colores: colores });
 });
 
 module.exports = router;

@@ -13,6 +13,17 @@
     <%# Título con el estilo (primera letra en mayúscula) %>
     <h2>Estilo <%= estilo.charAt(0).toUpperCase() + estilo.slice(1) %></h2>
 
+    <%# Filtro por color: solo los colores que tiene este estilo %>
+    <div class="filtro">
+      <label for="filtro-color">Color:</label>
+      <select id="filtro-color" name="color">
+        <option value="todos">Todos los colores</option>
+        <% colores.forEach(function(color) { %>
+          <option value="<%= color %>"><%= color.charAt(0).toUpperCase() + color.slice(1) %></option>
+        <% }); %>
+      </select>
+    </div>
+
     <%# Listado de camisetas de este estilo: una tarjeta por producto %>
     <section class="listado">
       <% productos.forEach(function(producto) { %>
