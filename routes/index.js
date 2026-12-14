@@ -34,6 +34,15 @@ router.get('/producto/:id', function(req, res, next) {
   res.render('ficha', { producto: producto });
 });
 
+/* POST /producto/:id/eliminar — borra una camiseta (solo admin con sesión) */
+router.post('/producto/:id/eliminar', auth.esAdmin, function(req, res, next) {
+  const borrado = productos.remove(req.params.id);
+  if (!borrado) {
+    return next(createError(404, 'La camiseta no existe'));
+  }
+  res.redirect('/');
+});
+
 /* GET /info — página Sobre nosotros */
 router.get('/info', function(req, res, next) {
   res.render('info');

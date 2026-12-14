@@ -14,4 +14,12 @@ function comprobarLogin(req, res, next) {
   res.render('login', { error: 'Usuario o contraseña incorrectos' });
 }
 
-module.exports = { comprobarLogin };
+/* Protege rutas de administrador: si no hay sesión, manda al login */
+function esAdmin(req, res, next) {
+  if (req.session.usuario) {
+    return next();
+  }
+  res.redirect('/login');
+}
+
+module.exports = { comprobarLogin, esAdmin };

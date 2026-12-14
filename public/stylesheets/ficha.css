@@ -55,3 +55,35 @@
   border-radius: 0.5rem;
   background-color: white;
 }
+
+/* Tarjeta de administración (solo con sesión iniciada) */
+.panel-admin {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--color-secundario);
+  border-radius: 0.5rem;
+  background-color: white;
+}
+
+/* Recuadro discontinuo con el botón a la izquierda */
+.zona-eliminar {
+  display: flex;
+  justify-content: flex-start;
+  padding: 1rem;
+  border: 2px dashed var(--color-secundario);
+  border-radius: 0.5rem;
+}
+
+.boton-eliminar {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-texto);
+  border-radius: 0.25rem;
+  background-color: var(--color-principal);
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+
+  &:hover {
+    background-color: var(--color-texto);
+  }
+}

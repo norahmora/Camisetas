@@ -40,6 +40,18 @@
         <div class="descripcion">
           <%- producto.descripcion %>
         </div>
+
+        <%# Solo para el admin con sesión iniciada: tarjeta con el botón de eliminar %>
+        <% if (usuario) { %>
+          <section class="panel-admin">
+            <h3>Administración</h3>
+            <div class="zona-eliminar">
+              <form action="/producto/<%= producto.id %>/eliminar" method="post">
+                <button type="submit" class="boton-eliminar">Eliminar camiseta</button>
+              </form>
+            </div>
+          </section>
+        <% } %>
       </section>
     </article>
   </main>
