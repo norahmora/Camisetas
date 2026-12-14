@@ -5,6 +5,7 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
+const productos = require('./Data/jsonStoreSyncCamisetas');
 
 var app = express();
 
@@ -17,6 +18,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+/* Datos comunes a todas las vistas: estilos del menú y ruta actual (para marcar el enlace activo) */
+app.use(function(req, res, next) {
+  res.locals.estilos = productos.getDistinct('estilo');
+  res.locals.rutaActual = req.path;
+  next();
+});
 
 app.use('/', indexRouter);
 

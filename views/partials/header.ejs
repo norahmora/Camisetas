@@ -1,7 +1,18 @@
-<%# Cabecera común: título de la app y navegación %>
+<%# Cabecera común: logo a la izquierda; inicio, estilos y login a la derecha %>
 <header class="cabecera">
-  <h1>Camisetas</h1>
   <nav class="navegacion">
-    <a href="/">Inicio</a>
+    <%# Parte izquierda: logo %>
+    <a href="/" class="logo">CamisetasShop</a>
+
+    <%# Parte derecha: inicio, un enlace por estilo y login. "activo" marca la página actual %>
+    <div class="navegacion-derecha">
+      <a href="/" class="<%= rutaActual === '/' ? 'activo' : '' %>">Inicio</a>
+      <% estilos.forEach(function(estilo) { %>
+        <a href="/estilo/<%= estilo %>" class="<%= rutaActual === '/estilo/' + estilo ? 'activo' : '' %>">
+          <%= estilo.charAt(0).toUpperCase() + estilo.slice(1) %>
+        </a>
+      <% }); %>
+      <a href="/login" class="<%= rutaActual === '/login' ? 'activo' : '' %>">Login</a>
+    </div>
   </nav>
 </header>

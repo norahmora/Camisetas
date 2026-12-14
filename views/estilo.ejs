@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estilo <%= estilo %> · CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="principal">
+    <%# Título con el estilo (primera letra en mayúscula) %>
+    <h2>Estilo <%= estilo.charAt(0).toUpperCase() + estilo.slice(1) %></h2>
+
+    <%# Listado de camisetas de este estilo: una tarjeta por producto %>
+    <section class="listado">
+      <% productos.forEach(function(producto) { %>
+        <%- include('partials/tarjeta', { producto: producto }) %>
+      <% }); %>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>
