@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 var createError = require('http-errors');
 const productos = require('../Data/jsonStoreSyncCamisetas');
+const auth = require('../middleware/auth');
 
 /* GET / — página principal con las camisetas en oferta */
 router.get('/', function(req, res, next) {
@@ -36,6 +37,17 @@ router.get('/producto/:id', function(req, res, next) {
 /* GET /info — página Sobre nosotros */
 router.get('/info', function(req, res, next) {
   res.render('info');
+});
+
+/* GET /login — formulario de acceso del administrador */
+router.get('/login', function(req, res, next) {
+  res.render('login', { error: null });
+});
+
+/* POST /login — si auth da por buenas las credenciales, guarda el usuario en la sesión */
+router.post('/login', auth.comprobarLogin, function(req, res, next) {
+  req.session.usuario = req.body.usuario;
+  res.redirect('/');
 });
 
 module.exports = router;

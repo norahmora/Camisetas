@@ -3,6 +3,7 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var session = require('express-session');
 
 var indexRouter = require('./routes/index');
 const productos = require('./Data/jsonStoreSyncCamisetas');
@@ -18,6 +19,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
+/* Sesión: guarda en el servidor si el administrador ha iniciado sesión */
+app.use(session({
+  secret: 'camisetas-secreto',
+  resave: false,
+  saveUninitialized: false
+}));
 
 /* Datos comunes a todas las vistas: estilos del menú y ruta actual (para marcar el enlace activo) */
 app.use(function(req, res, next) {
