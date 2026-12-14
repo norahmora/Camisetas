@@ -1,0 +1,38 @@
+/* Ficha de producto: imagen a la izquierda y datos a la derecha.
+   Con flex-wrap, en pantallas estrechas los datos bajan debajo de la imagen */
+.ficha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.ficha-imagen,
+.ficha-datos {
+  flex: 1 1 20rem;
+}
+
+.ficha-imagen {
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+}
+
+.ficha-datos {
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+/* Recuadro redondeado con borde para la descripción */
+.descripcion {
+  padding: 1rem;
+  border: 1px solid var(--color-secundario);
+  border-radius: 0.5rem;
+  background-color: white;
+}

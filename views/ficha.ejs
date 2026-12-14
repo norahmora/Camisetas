@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= producto.nombre %> · CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="principal">
+    <article class="ficha">
+      <%# Izquierda: imagen grande %>
+      <figure class="ficha-imagen">
+        <img src="<%= producto.imagenes[0] %>" alt="<%= producto.nombre %>">
+      </figure>
+
+      <%# Derecha: datos de la camiseta %>
+      <section class="ficha-datos">
+        <h2><%= producto.nombre %></h2>
+        <% if (producto.oferta) { %>
+          <p><span class="etiqueta-oferta">Oferta</span></p>
+        <% } %>
+        <p class="precio"><%= producto.precio %> €</p>
+        <p>Talla: <%= producto.talla %> · Color: <%= producto.color %></p>
+        <p>Estilo: <a href="/estilo/<%= producto.estilo %>"><%= producto.estilo %></a></p>
+
+        <%# La descripción trae HTML del JSON: se pinta sin escapar %>
+        <h3>Descripción</h3>
+        <div class="descripcion">
+          <%- producto.descripcion %>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

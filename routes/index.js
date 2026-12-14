@@ -24,4 +24,13 @@ router.get('/estilo/:estilo', function(req, res, next) {
   res.render('estilo', { productos: lista, estilo: estilo, colores: colores });
 });
 
+/* GET /producto/:id — ficha de una camiseta */
+router.get('/producto/:id', function(req, res, next) {
+  const producto = productos.getById(req.params.id);
+  if (!producto) {
+    return next(createError(404, 'La camiseta no existe'));
+  }
+  res.render('ficha', { producto: producto });
+});
+
 module.exports = router;

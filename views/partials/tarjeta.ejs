@@ -1,12 +1,14 @@
-<%# Tarjeta de una camiseta: imagen, etiqueta de oferta, precio y enlace al detalle %>
+<%# Tarjeta de una camiseta: toda ella es un enlace a su ficha %>
 <article class="tarjeta" data-color="<%= producto.color %>">
-  <figure>
-    <img src="<%= producto.imagenes[0] %>" alt="<%= producto.nombre %>">
-    <figcaption><%= producto.nombre %></figcaption>
-  </figure>
-  <% if (producto.oferta) { %>
-    <span class="etiqueta-oferta">Oferta</span>
-  <% } %>
-  <p class="precio"><%= producto.precio %> €</p>
-  <a href="/camiseta/<%= producto.id %>">Ver detalle</a>
+  <a href="/producto/<%= producto.id %>" class="tarjeta-enlace">
+    <figure>
+      <img src="<%= producto.imagenes[0] %>" alt="<%= producto.nombre %>">
+      <figcaption><%= producto.nombre %></figcaption>
+    </figure>
+    <% if (producto.oferta) { %>
+      <span class="etiqueta-oferta">Oferta</span>
+    <% } %>
+    <p class="precio"><%= producto.precio %> €</p>
+    <span class="ver-detalle">Ver detalle</span>
+  </a>
 </article>
