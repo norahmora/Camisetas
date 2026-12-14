@@ -6,7 +6,10 @@
       <figcaption><%= producto.nombre %></figcaption>
     </figure>
     <% if (producto.oferta) { %>
-      <span class="etiqueta-oferta">Oferta</span>
+      <%# El div se estira a lo ancho; la etiqueta de dentro solo ocupa su texto %>
+      <div>
+        <span class="etiqueta-oferta">Oferta</span>
+      </div>
     <% } %>
     <p class="precio"><%= producto.precio %> €</p>
     <span class="ver-detalle">Ver detalle</span>
