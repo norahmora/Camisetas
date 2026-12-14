@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre nosotros · CamisetasShop</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="principal">
+    <%# Bloque principal: texto a la izquierda e imagen a la derecha %>
+    <section class="info">
+      <div class="info-texto">
+        <h2>Sobre nosotros</h2>
+        <p>En CamisetasShop creemos que una buena camiseta es la base de cualquier armario. Por eso seleccionamos prendas cómodas, de algodón de calidad y con diseños para todos los gustos: casual, deportiva, vintage y urbana.</p>
+        <p>Somos una tienda pequeña que cuida cada detalle, desde la elección del tejido hasta el envío. Queremos que encuentres tu camiseta favorita a un precio justo.</p>
+      </div>
+      <figure class="info-imagen">
+        <img src="https://picsum.photos/seed/camisetasshop/600/400" alt="Tienda CamisetasShop">
+      </figure>
+    </section>
+
+    <%# Autora del proyecto, en un recuadro con borde discontinuo %>
+    <div class="autora">
+      <p class="autora-nombre">Norah Mora Maestro</p>
+      <p>2º · DAW · 2026</p>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/javascripts/app.js"></script>
+</body>
+</html>

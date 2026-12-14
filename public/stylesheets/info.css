@@ -1,0 +1,40 @@
+/* Sobre nosotros: texto a la izquierda e imagen a la derecha.
+   Con flex-wrap, en pantallas estrechas la imagen baja debajo del texto */
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+.info-texto,
+.info-imagen {
+  flex: 1 1 20rem;
+}
+
+.info-imagen {
+  margin: 0;
+
+  img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Recuadro de la autora con borde discontinuo */
+.autora {
+  margin: 2rem 0;
+  padding: 1rem;
+  border: 2px dashed var(--color-principal);
+  border-radius: 0.5rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.autora-nombre {
+  font-weight: bold;
+}

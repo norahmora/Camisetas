@@ -1,4 +1,4 @@
-<%# Cabecera común: logo a la izquierda; inicio, estilos y login a la derecha %>
+<%# Cabecera común: logo a la izquierda; inicio, estilos, sobre nosotros y login a la derecha %>
 <header class="cabecera">
   <nav class="navegacion">
     <%# Parte izquierda: logo %>
@@ -12,6 +12,7 @@
           <%= estilo.charAt(0).toUpperCase() + estilo.slice(1) %>
         </a>
       <% }); %>
+      <a href="/info" class="<%= rutaActual === '/info' ? 'activo' : '' %>">Sobre nosotros</a>
       <a href="/login" class="<%= rutaActual === '/login' ? 'activo' : '' %>">Login</a>
     </div>
   </nav>

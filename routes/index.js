@@ -33,4 +33,9 @@ router.get('/producto/:id', function(req, res, next) {
   res.render('ficha', { producto: producto });
 });
 
+/* GET /info — página Sobre nosotros */
+router.get('/info', function(req, res, next) {
+  res.render('info');
+});
+
 module.exports = router;
